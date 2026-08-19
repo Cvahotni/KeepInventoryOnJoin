@@ -15,4 +15,8 @@ A small plugin designed to give new players a chance.
 - If the build succeeds, the output files will be in target/
 
 # Permissions
-- Surprisingly, at this stage, none are needed, but in the future they might.
+- Surprisingly, at this stage, none are needed for a typical player, but for admins, the following are needed for commands:
+- /kiojtoggle: kioj.toggle
+- /kiojreset: kioj.reset
+- /kiojsettime: kioj.settime
+- /kiojquery: kioj.query
