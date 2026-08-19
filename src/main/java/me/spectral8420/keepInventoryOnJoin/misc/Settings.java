@@ -10,6 +10,8 @@ public class Settings {
     private static long inventoryCountdownInSeconds = 21600;
     private static Sound firstJoinSound;
 
+    private static boolean status = true;
+
     public static void load() {
         CustomConfig config = CustomConfigManager.getConfig("settings");
 
@@ -24,15 +26,21 @@ public class Settings {
                 }
 
                 catch (Exception e) {
-                    ConsoleHelper.log(ChatColor.RED + "Unable to load first join sound: It is not a valid sound.");
+                    ConsoleHelper.sendMessage(ChatColor.RED + "Unable to load first join sound: It is not a valid sound.");
                 }
             }
+        }
+
+        if(config.has("status")) {
+            status = config.getBoolean("status");
         }
     }
 
     public static void save() {
         CustomConfig config = CustomConfigManager.getConfig("settings");
+
         config.set("inventoryCountdownInSeconds", inventoryCountdownInSeconds);
+        config.set("status", status);
     }
 
     public static long getInventoryCountdownInSeconds() {
@@ -41,5 +49,13 @@ public class Settings {
 
     public static Sound getFirstJoinSound() {
         return firstJoinSound;
+    }
+
+    public static boolean status() {
+        return status;
+    }
+
+    public static void setStatus(boolean status) {
+        Settings.status = status;
     }
 }

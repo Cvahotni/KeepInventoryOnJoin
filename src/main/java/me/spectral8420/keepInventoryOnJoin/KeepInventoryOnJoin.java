@@ -1,5 +1,6 @@
 package me.spectral8420.keepInventoryOnJoin;
 
+import me.spectral8420.keepInventoryOnJoin.command.CustomCommandManager;
 import me.spectral8420.keepInventoryOnJoin.config.CustomConfigManager;
 import me.spectral8420.keepInventoryOnJoin.misc.Lang;
 import me.spectral8420.keepInventoryOnJoin.misc.Settings;
@@ -13,6 +14,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class KeepInventoryOnJoin extends JavaPlugin {
     @Override
     public void onEnable() {
+        CustomCommandManager.registerAllCommands(this);
+
         CustomConfigManager.register();
         CustomConfigManager.load(this);
 
@@ -23,7 +26,7 @@ public final class KeepInventoryOnJoin extends JavaPlugin {
         Settings.load();
         Storage.load();
 
-        ConsoleHelper.log(ChatColor.GREEN + "KeepInventoryOnJoin has been enabled!");
+        ConsoleHelper.sendMessage(ChatColor.GREEN + "KeepInventoryOnJoin has been enabled!");
     }
 
     @Override
@@ -32,6 +35,6 @@ public final class KeepInventoryOnJoin extends JavaPlugin {
         Storage.save();
 
         CustomConfigManager.save();
-        ConsoleHelper.log(ChatColor.RED + "KeepInventoryOnJoin has been disabled!");
+        ConsoleHelper.sendMessage(ChatColor.RED + "KeepInventoryOnJoin has been disabled!");
     }
 }

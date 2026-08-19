@@ -17,6 +17,15 @@ public class Lang {
         addMessage("keepInventoryMessage", langConfig);
         addMessage("keepInventoryNotifyMessage", langConfig);
         addMessage("keepInventoryExpiredMessage", langConfig);
+        addMessage("noPlayer", langConfig);
+        addMessage("toggleOffMessage", langConfig);
+        addMessage("toggleOnMessage", langConfig);
+        addMessage("resetMessage", langConfig);
+        addMessage("setTimeNoArguments", langConfig);
+        addMessage("setTimeBadArguments", langConfig);
+        addMessage("setTimeMessage", langConfig);
+        addMessage("queryNoArguments", langConfig);
+        addMessage("queryMessage", langConfig);
     }
 
     public static void addMessage(String key, CustomConfig langConfig) {
@@ -25,7 +34,7 @@ public class Lang {
         }
 
         catch (Exception e) {
-            ConsoleHelper.log(ChatColor.RED + "Failed to load message from lang file due to an exception: " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "Failed to load message from lang file due to an exception: " + e);
         }
     }
 

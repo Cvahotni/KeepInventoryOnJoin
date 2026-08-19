@@ -41,4 +41,12 @@ public class Storage {
     public static HashMap<UUID, Long> getInventoryCountdowns() {
         return inventoryCountdowns;
     }
+
+    public static long getInventoryCountdown(UUID uuid) {
+        if(!inventoryCountdowns.containsKey(uuid)) {
+            return 0;
+        }
+
+        return inventoryCountdowns.get(uuid);
+    }
 }

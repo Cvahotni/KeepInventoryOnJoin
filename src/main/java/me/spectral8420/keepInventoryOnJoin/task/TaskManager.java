@@ -1,13 +1,14 @@
 package me.spectral8420.keepInventoryOnJoin.task;
 
 import me.spectral8420.keepInventoryOnJoin.KeepInventoryOnJoin;
+import me.spectral8420.keepInventoryOnJoin.helper.TimeHelper;
 import me.spectral8420.keepInventoryOnJoin.misc.Lang;
+import me.spectral8420.keepInventoryOnJoin.misc.Settings;
 import me.spectral8420.keepInventoryOnJoin.misc.Storage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,10 @@ import java.util.UUID;
 public class TaskManager {
     public static void startTask(KeepInventoryOnJoin plugin) {
         plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
+            if(!Settings.status()) {
+                return;
+            }
+
             List<UUID> toRemove = new ArrayList<>();
 
             for(Map.Entry<UUID, Long> entry : Storage.getInventoryCountdowns().entrySet()) {
@@ -26,9 +31,7 @@ public class TaskManager {
                 }
 
                 if(entry.getValue() > 0.0) {
-                    String formattedTime = Duration.ofSeconds(entry.getValue()).toString().substring(2)
-                            .replaceAll("(\\d[HMS])(?!$)", "$1 ")
-                            .toLowerCase();
+                    String formattedTime = TimeHelper.formatTime(entry.getValue());
 
                     player.sendActionBar(Component.text(
                             Lang.getMessage("keepInventoryMessage", true).replace("{0}", formattedTime)

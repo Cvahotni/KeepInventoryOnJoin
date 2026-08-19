@@ -41,6 +41,10 @@ public class CustomConfig {
         return customConfig.getString(path);
     }
 
+    public boolean getBoolean(String path) {
+        return customConfig.getBoolean(path);
+    }
+
     public void set(String path, Object data) {
         customConfig.set(path, data);
     }
@@ -51,7 +55,7 @@ public class CustomConfig {
         }
 
         catch (Exception e) {
-            ConsoleHelper.log(ChatColor.RED + "Exception whilst saving config " + name + ": " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "Exception whilst saving config " + name + ": " + e);
         }
     }
 
@@ -62,7 +66,7 @@ public class CustomConfig {
         }
 
         catch (IOException | InvalidConfigurationException e) {
-            ConsoleHelper.log(ChatColor.RED + "Exception whilst loading config " + name + ": " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "Exception whilst loading config " + name + ": " + e);
         }
     }
 
@@ -82,7 +86,7 @@ public class CustomConfig {
             InputStream inputStream = getClass().getClassLoader().getResourceAsStream(getConfigFileName());
 
             if(inputStream == null) {
-                ConsoleHelper.log(ChatColor.RED + "Failed to load config file from internal resources: " + getConfigFileName());
+                ConsoleHelper.sendMessage(ChatColor.RED + "Failed to load config file from internal resources: " + getConfigFileName());
                 return;
             }
 
@@ -90,7 +94,7 @@ public class CustomConfig {
         }
 
         catch (Exception e) {
-            ConsoleHelper.log(ChatColor.RED + "Exception whilst copying config " + name + "from plugin resources: " + e);
+            ConsoleHelper.sendMessage(ChatColor.RED + "Exception whilst copying config " + name + "from plugin resources: " + e);
         }
     }
 

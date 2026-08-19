@@ -1,6 +1,20 @@
 name: KeepInventoryOnJoin
-version: '1.0-SNAPSHOT'
+version: '1.1-SNAPSHOT'
 main: me.spectral8420.keepInventoryOnJoin.KeepInventoryOnJoin
 api-version: '1.21'
 authors: [ ____Spectral____ ]
 description: A small plugin to give new players a chance.
+
+commands:
+  kiojtoggle:
+    description: "Toggle the protection on or off"
+    permission: "kioj.toggle"
+  kiojreset:
+    description: "Reset the grace period for a player"
+    permission: "kioj.reset"
+  kiojsettime:
+    description: "Set the grace period for a player"
+    permission: "kioj.setttime"
+  kiojquery:
+    description: "Query the time for a player"
+    permission: "kioj.query"
